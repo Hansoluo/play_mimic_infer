@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+
+# Site configuration is created once and never overwritten by an upgrade.
+mkdir -p /etc/play_mimic_infer
+if [ ! -f /etc/play_mimic_infer/play_mimic_infer.conf ]; then
+  cat > /etc/play_mimic_infer/play_mimic_infer.conf <<'EOF'
+# play_mimic_infer site configuration (sourced by operators, not by the launcher).
+# Overrides: export PLAY_MIMIC_INFER_PYTHON=/path/to/python3.12
+#            export PLAY_MIMIC_INFER_ROOT=/opt/play_mimic_infer
+# Default network interface is eth0 (robot internal net 192.168.123.x).
+NET=eth0
+CAN=can0
+EOF
+fi
+
+if ! command -v python3.12 >/dev/null 2>&1 \
+   && [ ! -x /home/unitree/miniconda3/envs/pmi/bin/python ]; then
+  echo "play_mimic_infer: 未找到 Python 3.12 运行时。"
+  echo "  1) 已有 conda 环境：PLAY_MIMIC_INFER_PYTHON=/path/to/python3.12"
+  echo "  2) 或安装 wheel：pip install /opt/play_mimic_infer/wheels/*.whl"
+fi
+exit 0

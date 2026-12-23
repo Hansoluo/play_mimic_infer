@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>play_mimic_infer · 控制台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <strong>PLAY_MIMIC_INFER</strong><b id="mode">连接中</b><span id="conn">等待连接</span>
+  <span class="grow"></span>
+  <a id="infer" href="/infer">推理可视化</a>
+  <span id="battery"></span><span id="rgb"></span>
+  <button id="reset" disabled>复位</button><button id="estop" disabled>■　急停</button><button id="enable" disabled>启用</button>
+</header>
+<main>
+  <section id="view">
+    <h2><i></i>Go2 + Airbot Play <small id="pose"></small><span class="grow"></span><button id="simreset">重置仿真</button><span id="sim"></span></h2>
+    <iframe title="真机 URDF 视图" id="scene" src="/viser/"></iframe>
+    <div id="warning"></div>
+    <figure>
+      <figcaption>前向 RGB <small id="source"></small></figcaption>
+      <img id="cam" alt="前向画面" hidden><div id="offline">等待视频</div>
+    </figure>
+  </section>
+  <aside>
+    <section id="body">
+      <h2>机身移动 <small>GO2</small><span class="grow"></span><span id="sport"></span></h2>
+      <div class="readout" id="velocity"></div>
+      <div class="grid bodypad">
+        <button data-key="Q"><span class="icon">↶</span><span>左转</span><kbd>Q</kbd></button>
+        <button data-key="W"><span class="icon">↑</span><span>前进</span><kbd>W</kbd></button>
+        <button data-key="E"><span class="icon">↷</span><span>右转</span><kbd>E</kbd></button>
+        <button data-key="A" disabled><span class="icon">←</span><span>左移</span><kbd>A</kbd></button>
+        <button data-key="SPACE" aria-label="停止">■</button>
+        <button data-key="D" disabled><span class="icon">→</span><span>右移</span><kbd>D</kbd></button>
+        <button data-body="stand"><span>站立</span><kbd>Z</kbd></button>
+        <button data-key="S"><span class="icon">↓</span><span>后退</span><kbd>S</kbd></button>
+        <button data-body="down"><span>卧倒</span><kbd>C</kbd></button>
+      </div>
+    </section>
+    <section id="arm">
+      <h2>机械臂控制 <small>AIRBOT PLAY</small><span class="grow"></span><span id="preset"></span></h2>
+      <div class="readout" id="tcp"></div>
+      <div class="grid" id="axes"></div>
+      <div class="grid actions armpad"><button data-key="G"><span>回位</span><kbd>G</kbd></button></div>
+    </section>
+    <section id="history">
+      <h2>操作日志 <span class="grow"></span><button id="clear">清空</button></h2>
+      <div id="log" role="log"></div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

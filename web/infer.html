@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>play_mimic_infer · 推理可视化</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="infer">
+<header>
+  <strong>PLAY_MIMIC_INFER</strong><b>推理可视化</b>
+  <span class="grow"></span>
+  <a id="control" href="/">控制页</a>
+  <button id="simreset">重置仿真</button>
+  <span id="sim"></span>
+</header>
+<main class="split">
+  <section class="pane">
+    <h2><i></i>真机推理可视化</h2>
+    <iframe title="真机推理可视化" id="scene-real" src="/viser/"></iframe>
+  </section>
+  <section class="pane">
+    <h2><i></i>mujoco仿真推理可视化</h2>
+    <iframe title="mujoco仿真推理可视化" id="scene-sim" src="/viser-sim/"></iframe>
+  </section>
+</main>
+<script type="module" src="/static/infer.js"></script>
+</body>
+</html>

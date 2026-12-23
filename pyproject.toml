@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.1.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "play_mimic_infer"
+version = "0.1.1"
+license = {text = "Apache-2.0"}
+description = "Go2 + Airbot Play whole-body policy deployment"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "onnxruntime",
+    "aiohttp",
+    "viser",
+    "yourdfpy",
+    "trimesh",
+    "mujoco",
+    "mcap",
+    "lxml",
+    "zstandard",
+]
+
+[project.scripts]
+play_mimic_infer = "play_mimic_infer.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["play_mimic_infer*"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

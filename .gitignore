@@ -1,0 +1,11 @@
+bugs/*
+build/*
+dist/*
+*.png
+resources/videos/*.mkv
+dist/html/*
+__pycache__/
+*.pyc
+
+*.egg-info/
+docs/html/*

@@ -1,0 +1,14 @@
+# Keyboard command layer. Values copied from play_supermimic/configs/evaluation/controls.yaml
+# so the robot behaves like the MuJoCo demo. Chassis speeds stay inside the trained box
+# (vx [-0.6, 1.0] m/s, wz +-0.8 rad/s).
+forward_speed: 0.6
+backward_speed: 0.4
+yaw_speed: 0.6
+linear_accel: 1.0   # m/s^2, also deceleration after key release
+yaw_accel: 2.0      # rad/s^2
+tcp_speed: 0.2      # m/s, TCP goal integration per key step
+tcp_slew: 0.4       # m/s, limit on how fast the goal the policy sees may move
+walk_settle_steps: 15   # 20 ms steps the goal rests at home before the base moves
+home: [0.25, 0.0, 0.25]  # TCP home in the armbase frame, metres
+gripper: 0.07       # G2 gripper position, held open (no open/close key in this release)
+key_hold_s: 0.25    # a terminal key press keeps acting this long; repeats refresh it

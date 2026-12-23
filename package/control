@@ -1,0 +1,13 @@
+Package: play-mimic-infer
+Version: @VERSION@
+Architecture: arm64
+Maintainer: hanyang <shy757@126.com>
+Installed-Size: @SIZE@
+Depends: libc6 (>= 2.31), libcap2
+Section: utils
+Priority: optional
+Description: Go2 + Airbot Play whole-body policy deployment (C2-bow 00250)
+ Runs the play_supermimic C2-bow 00250 policy on the Unitree Go2 NX over unitree_sdk2py,
+ and drives the Airbot Play arm through airbot_hardware_py PVT control at 200 Hz.
+ Keyboard only. Installs to /opt/play_mimic_infer; keeps site configuration in
+ /etc/play_mimic_infer. Does not start services or touch the Unitree motion service.

@@ -1,0 +1,31 @@
+#!/bin/sh
+# play_mimic_infer launcher. Picks a Python 3.12 runtime and runs the packaged module.
+set -e
+
+ROOT="${PLAY_MIMIC_INFER_ROOT:-/opt/play_mimic_infer}"
+PY="${PLAY_MIMIC_INFER_PYTHON:-}"
+if [ -z "$PY" ]; then
+  for candidate in \
+    /home/unitree/miniconda3/envs/pmi/bin/python \
+    /opt/play_mimic_infer/python/bin/python3 \
+    /usr/local/bin/python3.12 \
+    /usr/bin/python3.12
+  do
+    if [ -x "$candidate" ]; then PY="$candidate"; break; fi
+  done
+fi
+if [ -z "$PY" ]; then
+  PY="$(command -v python3.12 || command -v python3 || true)"
+fi
+if [ -z "$PY" ]; then
+  echo "play_mimic_infer: 未找到 Python 3.12 运行时；设置 PLAY_MIMIC_INFER_PYTHON 指向它" >&2
+  exit 2
+fi
+
+PYTHONPATH="$ROOT/src:$ROOT/lib${PYTHONPATH:+:$PYTHONPATH}"
+LD_LIBRARY_PATH="$ROOT/lib:/usr/local/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+# airbot_hardware logs every aborted weak write at warning level; keep the terminal usable.
+# Override with AIRBOT_HARDWARE_LOG_LEVEL=info when diagnosing the bus.
+AIRBOT_HARDWARE_LOG_LEVEL="${AIRBOT_HARDWARE_LOG_LEVEL:-error}"
+export PYTHONPATH LD_LIBRARY_PATH AIRBOT_HARDWARE_LOG_LEVEL
+exec "$PY" -m play_mimic_infer.main "$@"
