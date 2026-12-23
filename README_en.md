@@ -25,11 +25,11 @@ and replay, and packaging/installation. Model files keep the training run ID for
 
 ## 1. Video demo
 
-[![Web console demo](resources/images/demo-preview.webp)](resources/videos/go2_play_wbc.mp4)
+![Whole-body bowing](resources/images/demo-bow.gif)
 
-Click the preview to play: [`resources/videos/go2_play_wbc.mp4`](resources/videos/go2_play_wbc.mp4).
-The video is a screen recording of the real robot and the web console, showing standing up, enabling
-the policy, base motion and arm end-effector control.
+The looping clip above shows a few seconds of whole-body bowing control. See the full demo at
+[`resources/videos/go2_play_wbc.mp4`](resources/videos/go2_play_wbc.mp4): standing up, enabling the
+policy, base motion and arm end-effector control.
 
 <a id="web-ui"></a>
 
@@ -38,8 +38,6 @@ the policy, base motion and arm end-effector control.
 The PC only needs a browser; both the page and the service run on the Go2 NX (single port 8080).
 The left side shows the real-robot URDF and the MuJoCo mirror; the right side has body/arm controls
 and the operation log:
-
-![Web console](resources/images/web-console-control.webp)
 
 ![Bowing and end-effector control](resources/images/web-console-bow.webp)
 

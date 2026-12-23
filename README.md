@@ -23,10 +23,10 @@
 
 ## 1. 视频演示
 
-[![Web 控制台演示](resources/images/demo-preview.webp)](resources/videos/go2_play_wbc.mp4)
+![俯身全身控制](resources/images/demo-bow.gif)
 
-点击预览图播放：[`resources/videos/go2_play_wbc.mp4`](resources/videos/go2_play_wbc.mp4)。
-视频为真机 + Web 控制台录屏，演示站立、使能、机身移动与机械臂末端控制。
+上面是俯身全身控制的几秒钟片段（循环播放）；完整演示见
+[`resources/videos/go2_play_wbc.mp4`](resources/videos/go2_play_wbc.mp4)，包含站立、使能、机身移动与机械臂末端控制。
 
 <a id="web-ui"></a>
 
@@ -34,8 +34,6 @@
 
 PC 只开浏览器，页面与服务都跑在 Go2 NX 上（单端口 8080）。左侧是真机 URDF 与 MuJoCo 镜像，
 右侧是机身/机械臂控制与操作日志：
-
-![Web 控制台](resources/images/web-console-control.webp)
 
 ![俯身与末端控制](resources/images/web-console-bow.webp)
 
